@@ -111,7 +111,7 @@ export default function BonusCodeDrops() {
             {bonusCodes.map((code, index) => {
             const isExpired = code.expiresAt ? dayjs(code.expiresAt).isBefore(dayjs()) : false;
             return (
-                <Flipped key={code.id} flipId={code.id} stagger>
+                <Flipped flipId={code.id} stagger key={code.id}>
                   {(flippedProps) => (
                     <div
                       {...flippedProps}

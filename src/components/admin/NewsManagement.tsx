@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { 
   collection, 
   addDoc, 
@@ -30,6 +31,7 @@ export function NewsManagement() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showAddForm, setShowAddForm] = useState(false);
   const [editingItem, setEditingItem] = useState<NewsItem | null>(null);
+  const router = useRouter();
   
   // Form state
   const [formData, setFormData] = useState<NewsFormData>({
@@ -152,17 +154,7 @@ export function NewsManagement() {
 
   // Handle edit
   const handleEdit = (item: NewsItem) => {
-    setFormData({
-      title: item.title,
-      slug: item.slug || generateSlug(item.title),
-      content: item.content,
-      author: item.author,
-      published: item.published,
-      isPriority: item.isPriority,
-      excerpt: item.excerpt || ''
-    });
-    setEditingItem(item);
-    setShowAddForm(true);
+    router.push(`/admin/news/${item.id}`);
   };
 
   // Toggle published status
@@ -282,6 +274,17 @@ export function NewsManagement() {
 
             <div>
               <label className="block text-sm font-medium text-white/90 mb-2">Content</label>
+              <div className="mb-2 p-3 bg-cyan-500/10 border border-cyan-500/30 rounded-lg">
+                <p className="text-xs text-cyan-300 font-medium mb-1">💡 Image Size Control:</p>
+                <p className="text-xs text-white/70">
+                  Control image sizes using alt text keywords:
+                  <code className="mx-1 px-1 bg-white/10 rounded">![small](url)</code>
+                  <code className="mx-1 px-1 bg-white/10 rounded">![medium](url)</code>
+                  <code className="mx-1 px-1 bg-white/10 rounded">![large](url)</code>
+                  <code className="mx-1 px-1 bg-white/10 rounded">![full](url)</code>
+                  <code className="mx-1 px-1 bg-white/10 rounded">![inline](url)</code>
+                </p>
+              </div>
               <div className="prose-content">
                 <MDEditor
                   value={formData.content}
@@ -400,7 +403,7 @@ export function NewsManagement() {
                   {item.excerpt && (
                     <p className="text-white/80 text-sm mb-2 italic">{item.excerpt}</p>
                   )}
-                  <div className="text-white/80 line-clamp-3 prose prose-invert prose-sm max-w-none">
+                  <div className="text-white/80 line-clamp-3 prose prose-invert prose-sm max-w-none admin-preview-no-images">
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                       {item.content.length > 200 ? item.content.substring(0, 200) + '...' : item.content}
                     </ReactMarkdown>
@@ -443,6 +446,7 @@ export function NewsManagement() {
           ))
         )}
       </div>
+
     </div>
   );
 }

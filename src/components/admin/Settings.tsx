@@ -8,7 +8,7 @@ import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import YouTubeIcon from '@mui/icons-material/YouTube';
-import { defaultSiteSettings, SiteSettings, FloatingBox } from '@/lib/defaultSettings';
+import { defaultSiteSettings, SiteSettings } from '@/lib/defaultSettings';
 
 export function Settings() {
   const [settings, setSettings] = useState<SiteSettings>(defaultSiteSettings);

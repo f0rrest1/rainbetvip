@@ -526,6 +526,32 @@ summary {
 /* Markdown Editor Styles */
 .w-md-editor {
   background-color: transparent !important;
+  position: relative !important;
+}
+
+.w-md-editor-fullscreen {
+  position: fixed !important;
+  top: 64px !important;
+  bottom: 16px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(1200px, calc(100vw - 32px)) !important;
+  height: calc(100vh - 80px) !important;
+  max-width: 100% !important;
+  max-height: calc(100vh - 80px) !important;
+  background-color: var(--color-background) !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0.75rem !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  z-index: 2000 !important;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+}
+
+.w-md-editor-fullscreen .w-md-editor-content {
+  height: calc(100% - 60px) !important;
+  box-sizing: border-box !important;
 }
 
 .w-md-editor-text-textarea,
@@ -548,6 +574,8 @@ summary {
   border: 1px solid rgba(255, 255, 255, 0.2) !important;
   border-bottom: none !important;
   border-radius: 0.5rem 0.5rem 0 0 !important;
+  position: relative !important;
+  z-index: 10 !important;
 }
 
 .w-md-editor-bar button {
@@ -607,3 +635,61 @@ summary {
   color: rgba(255, 255, 255, 0.7) !important;
   font-style: italic !important;
 }
+
+/* Markdown Image Styles - Responsive and Controlled */
+.prose-content .w-md-editor-preview img,
+.prose-content img,
+.prose.prose-invert img {
+  max-width: 100% !important;
+  height: auto !important;
+  border-radius: var(--radius-md) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  margin: 1rem auto !important;
+  display: block !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Image size modifiers - use in markdown alt text like ![small](url) */
+.prose-content img[alt*="small"],
+.prose.prose-invert img[alt*="small"] {
+  max-width: 300px !important;
+}
+
+.prose-content img[alt*="medium"],
+.prose.prose-invert img[alt*="medium"] {
+  max-width: 600px !important;
+}
+
+.prose-content img[alt*="large"],
+.prose.prose-invert img[alt*="large"] {
+  max-width: 900px !important;
+}
+
+.prose-content img[alt*="full"],
+.prose.prose-invert img[alt*="full"] {
+  max-width: 100% !important;
+}
+
+/* Inline images (don't force block) */
+.prose-content img[alt*="inline"],
+.prose.prose-invert img[alt*="inline"] {
+  display: inline-block !important;
+  margin: 0 0.5rem !important;
+  max-width: 200px !important;
+}
+
+
+/* Hide images in admin preview cards */
+.admin-preview-no-images img,
+.admin-preview-no-images .w-md-editor-preview img,
+.admin-preview-no-images.prose img,
+.admin-preview-no-images.prose-invert img {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Restore built-in fullscreen button */
