@@ -23,9 +23,9 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
-    // News cache collection - public read, write
+    // News cache collection - server only (the Admin SDK bypasses these rules)
     match /newsCache/{document} {
-      allow read, write: if true;
+      allow read, write: if false;
     }
 
     // Site settings collection - public read, admin write

@@ -30,10 +30,10 @@ export interface SiteSettings {
 
 export const defaultSiteSettings: SiteSettings = {
   socialLinks: {
-    discord: { url: 'https://discord.gg/', visible: true },
-    instagram: { url: 'https://instagram.com/', visible: true },
-    youtube: { url: 'https://youtube.com/', visible: true },
-    twitter: { url: 'https://x.com/', visible: true },
+    discord: { url: '', visible: false },
+    instagram: { url: '', visible: false },
+    youtube: { url: '', visible: false },
+    twitter: { url: 'https://x.com/witsgg', visible: true },
   },
   trackingPixel: {
     url: '',
