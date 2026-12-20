@@ -4,7 +4,6 @@ import { useState } from 'react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { getAuthInstance } from '@/lib/firebase';
 import { useRouter } from 'next/navigation';
-import Image from 'next/image';
 import Link from 'next/link';
 
 export default function AdminLogin() {
@@ -53,17 +52,10 @@ export default function AdminLogin() {
       <div className="relative w-full max-w-md">
         {/* Admin Login Card */}
         <div className="bg-white/10 backdrop-blur-xl border border-white/20 rounded-2xl p-8 shadow-2xl">
-          {/* Logo */}
+          {/* Heading */}
           <div className="text-center mb-8">
-            <Image
-              src="/rainbetPictureNoBackground.png"
-              alt="RainbetVIP Logo"
-              width={200}
-              height={50}
-              className="h-16 w-auto mx-auto mb-4"
-            />
             <h1 className="text-2xl font-bold text-white mb-2">Admin Login</h1>
-            <p className="text-white/70">Access the admin panel</p>
+            <p className="text-white/70">Site staff only. This is not a Rainbet player login.</p>
           </div>
 
           {/* Error Message */}

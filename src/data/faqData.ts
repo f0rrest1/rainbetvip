@@ -23,7 +23,7 @@ const faqData: FAQItem[] = [
     id: "q4",
     question: "Which payment methods and withdrawals are supported?",
     answer:
-      "Most major cards, e-wallets, and crypto are supported. Withdrawal times vary by method and KYC status.",
+      "Deposits and withdrawals are handled by Rainbet, not by this site. Check rainbet.com for current payment methods and withdrawal times.",
   },
   {
     id: "q5",
@@ -34,7 +34,7 @@ const faqData: FAQItem[] = [
   {
     id: "q6",
     question: "How can I contact technical support?",
-    answer: "Email support@rainbetvip.com or reach out via our Discord community.",
+    answer: "For help with your casino account, deposits, or withdrawals, contact Rainbet directly at rainbet.com. For questions about this website, email support@rainbetvip.com. We will never ask for your password or wallet details.",
   },
 ];
 

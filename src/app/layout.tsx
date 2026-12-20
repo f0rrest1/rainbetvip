@@ -57,12 +57,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: "RainbetVIP",
     url: "https://www.rainbetvip.com",
-    sameAs: [
-      "https://twitter.com/",
-      "https://instagram.com/",
-      "https://youtube.com/",
-      "https://discord.gg/",
-    ],
+    sameAs: ["https://x.com/witsgg"],
   };
 
   const websiteJsonLd = {
@@ -92,6 +87,11 @@ export default function RootLayout({
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[--background] text-[--foreground]`}>
         <div className="min-h-dvh flex flex-col">
+          {/* Affiliate disclosure */}
+          <p className="bg-black/40 px-6 py-2 text-center text-xs text-white/80">
+            RainbetVIP is an affiliate site, not the official Rainbet website. We may earn a commission if you sign up through our links.
+          </p>
+
           {/* Enhanced navigation header */}
           <header className="sticky top-0 z-50 backdrop-blur-xl bg-[color-mix(in_oklab,var(--color-background)_90%,transparent)] border-b border-[color-mix(in_oklab,var(--color-primary)_15%,transparent)] shadow-lg">
             <div className="mx-auto w-full max-w-6xl px-6 h-16 flex items-center justify-between">
@@ -140,6 +140,9 @@ export default function RootLayout({
                   <p className="text-white/70 max-w-md mb-6">
                     Do your own research as to the conditions of the offers prior to using them. Rainbet VIP is not liable for any misunderstood promotions.
                   </p>
+                  <p className="text-white/70 max-w-md mb-6">
+                    This is an affiliate site, not the official Rainbet website. We never ask for your Rainbet login, deposits, or wallet details. The casino itself is at rainbet.com.
+                  </p>
                   <DynamicSocialLinks />
                 </div>
 
@@ -156,7 +159,7 @@ export default function RootLayout({
                 <div>
                   <h4 className="font-bold text-white mb-4">Gaming</h4>
                   <div className="space-y-2">
-                    <a href="https://rainbet.com" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Rainbet Casino</a>
+                    <a href="https://rainbet.com/?r=frost" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Rainbet Casino</a>
                     <a href="https://rewardz.gg" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Rewardz</a>
                     <a href="https://wits.gg" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Wits</a>
                   </div>
@@ -167,7 +170,6 @@ export default function RootLayout({
               <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
                 <div className="flex flex-col md:flex-row gap-4 text-sm text-white/60">
                   <p>BeGambleAware.org • 18+ only. Play responsibly. Gambling can be addictive.</p>
-                  <Link href="/admin/login" className="text-xs text-white/30 hover:text-white/50 transition-colors">Admin</Link>
                 </div>
                 <p className="text-sm text-white/40">© {new Date().getFullYear()} RainbetVIP. All rights reserved.</p>
               </div>
