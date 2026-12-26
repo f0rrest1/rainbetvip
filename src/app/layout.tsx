@@ -101,11 +101,11 @@ export default function RootLayout({
                 {/* Logo */}
                 <Link href="/" className="group">
                   <Image
-                    src="/rainbetPictureNoBackground.png"
+                    src="/logo.svg"
                     alt="RainbetVIP Logo"
-                    width={800}
-                    height={200}
-                    className="h-20 w-auto group-hover:scale-105 transition-transform"
+                    width={256}
+                    height={64}
+                    className="h-[42px] w-auto group-hover:scale-105 transition-transform"
                     priority
                   />
                 </Link>
@@ -135,11 +135,11 @@ export default function RootLayout({
                   <HideOnLogin>
                     <div className="mb-4">
                       <Image
-                        src="/rainbetPictureNoBackground.png"
+                        src="/logo.svg"
                         alt="RainbetVIP Logo"
-                        width={800}
-                        height={200}
-                        className="h-20 w-auto"
+                        width={256}
+                        height={64}
+                        className="h-[42px] w-auto"
                       />
                     </div>
                   </HideOnLogin>
