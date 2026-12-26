@@ -364,13 +364,13 @@ export function Settings() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-white/90 mb-2">Title (e.g., &quot;100% Bonus&quot;)</label>
+                  <label className="block text-sm font-medium text-white/90 mb-2">Title (e.g., &quot;20% Rakeback Boost&quot;)</label>
                   <input
                     type="text"
                     value={box.title}
                     onChange={(e) => updateFloatingBox(index, 'title', e.target.value)}
                     className="w-full px-3 py-2 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-cyan-400"
-                    placeholder="100% Bonus"
+                    placeholder="20% Rakeback Boost"
                   />
                 </div>
 

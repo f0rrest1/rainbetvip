@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import CardGiftcardIcon from "@mui/icons-material/CardGiftcard";
+import { defaultSiteSettings } from "@/lib/defaultSettings";
 
 interface HeroContent {
   mainHeading: string;
@@ -29,24 +30,9 @@ export default function Hero() {
     bonusMessage: 'Exclusive bonus codes available below - Limited time offers!'
   });
 
-  const [floatingBoxes, setFloatingBoxes] = useState<FloatingBonusBox[]>([
-    {
-      id: 'bonus-100',
-      title: '100% Bonus',
-      description: 'Perfect for new VIP members',
-      badge: 'STARTER',
-      color: 'from-cyan-400 to-blue-500',
-      visible: true
-    },
-    {
-      id: 'bonus-250',
-      title: '250% Bonus + 60 Free Spins',
-      description: 'Exclusive high-roller special',
-      badge: 'HIGH-ROLLER',
-      color: 'from-purple-400 to-pink-500',
-      visible: true
-    }
-  ]);
+  const [floatingBoxes, setFloatingBoxes] = useState<FloatingBonusBox[]>(
+    defaultSiteSettings.floatingBoxes ?? []
+  );
 
   useEffect(() => {
     const fetchHeroSettings = async () => {

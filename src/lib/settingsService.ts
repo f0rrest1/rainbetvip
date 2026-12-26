@@ -1,7 +1,7 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { getDbInstance } from '@/lib/firebase';
 import { isFirebaseConfigured } from './firebase-config';
-import { defaultSiteSettings, SiteSettings } from './defaultSettings';
+import { currentFloatingBoxes, defaultSiteSettings, SiteSettings } from './defaultSettings';
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   try {
@@ -33,7 +33,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
           ...defaultSiteSettings.trackingPixel,
           ...data.trackingPixel,
         },
-        floatingBoxes: data.floatingBoxes || defaultSiteSettings.floatingBoxes,
+        floatingBoxes: currentFloatingBoxes(data.floatingBoxes),
       };
     }
     return defaultSiteSettings;

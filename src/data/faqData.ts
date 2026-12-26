@@ -5,7 +5,7 @@ const faqData: FAQItem[] = [
     id: "q1",
     question: "How do I claim bonuses?",
     answer:
-      "Visit the casino directly, create an account, verify it, and enter the listed bonus code during deposit or in the promo section to claim.",
+      "Visit the casino directly, create an account, verify it, and enter the listed code in the promo section to claim. The current offer is a 20% rakeback boost for 72 hours.",
   },
   {
     id: "q2",

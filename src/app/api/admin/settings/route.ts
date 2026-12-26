@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { getAdminDb } from '@/lib/firebase-admin';
 import { withAdminAuth, AuthenticatedUser } from "@/lib/auth";
 import { validateAndSanitize, sanitizeError, SiteSettingsSchema } from "@/lib/validation";
-import { defaultSiteSettings } from '@/lib/defaultSettings';
+import { currentFloatingBoxes, defaultSiteSettings } from '@/lib/defaultSettings';
 
 export const GET = withAdminAuth(async (_req: NextRequest, _user: AuthenticatedUser) => {
   void _req;
@@ -34,7 +34,7 @@ export const GET = withAdminAuth(async (_req: NextRequest, _user: AuthenticatedU
         ...defaultSiteSettings.trackingPixel,
         ...data.trackingPixel,
       },
-      floatingBoxes: data.floatingBoxes || defaultSiteSettings.floatingBoxes,
+      floatingBoxes: currentFloatingBoxes(data.floatingBoxes),
     };
     return Response.json({ success: true, data: mergedData });
   } catch (error) {
