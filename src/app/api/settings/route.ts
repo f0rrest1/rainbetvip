@@ -1,6 +1,6 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { getDbInstance } from '@/lib/firebase';
-import { currentFloatingBoxes, currentHeroContent, defaultSiteSettings } from '@/lib/defaultSettings';
+import { currentFloatingBoxes, currentHeroContent, currentSocialLinks, defaultSiteSettings } from '@/lib/defaultSettings';
 
 export const GET = async () => {
   try {
@@ -15,10 +15,7 @@ export const GET = async () => {
       ...defaultSiteSettings,
       ...data,
       heroContent: currentHeroContent(data.heroContent),
-      socialLinks: {
-        ...defaultSiteSettings.socialLinks,
-        ...data.socialLinks,
-      },
+      socialLinks: currentSocialLinks(data.socialLinks),
       trackingPixel: {
         ...defaultSiteSettings.trackingPixel,
         ...data.trackingPixel,

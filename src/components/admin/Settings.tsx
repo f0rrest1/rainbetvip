@@ -8,7 +8,7 @@ import ChatBubbleOutlineIcon from '@mui/icons-material/ChatBubbleOutline';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import YouTubeIcon from '@mui/icons-material/YouTube';
-import { defaultSiteSettings, SiteSettings } from '@/lib/defaultSettings';
+import { currentSocialLinks, defaultSiteSettings, SiteSettings } from '@/lib/defaultSettings';
 
 export function Settings() {
   const [settings, setSettings] = useState<SiteSettings>(defaultSiteSettings);
@@ -37,10 +37,7 @@ export function Settings() {
             ...defaultSiteSettings.heroContent,
             ...response.data.heroContent,
           },
-          socialLinks: {
-            ...defaultSiteSettings.socialLinks,
-            ...response.data.socialLinks,
-          },
+          socialLinks: currentSocialLinks(response.data.socialLinks),
           trackingPixel: {
             ...defaultSiteSettings.trackingPixel,
             ...response.data.trackingPixel,

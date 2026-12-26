@@ -33,7 +33,7 @@ export const defaultSiteSettings: SiteSettings = {
     discord: { url: '', visible: false },
     instagram: { url: '', visible: false },
     youtube: { url: '', visible: false },
-    twitter: { url: 'https://x.com/witsgg', visible: true },
+    twitter: { url: 'https://x.com/rainbetvip', visible: true },
   },
   trackingPixel: {
     url: '',
@@ -63,6 +63,18 @@ const RETIRED_BOX_IDS = ['bonus-100', 'bonus-250'];
 
 // Points at the bonus codes section, which is hidden for now.
 const RETIRED_BONUS_MESSAGE = 'Exclusive bonus codes available below - Limited time offers!';
+
+// The old X account. Saved settings may still link to it.
+const RETIRED_X_URL = 'https://x.com/witsgg';
+
+/** Saved social links over the defaults, with the old X account replaced by the current one. */
+export function currentSocialLinks(saved?: Partial<SiteSettings['socialLinks']>): SiteSettings['socialLinks'] {
+  const links = { ...defaultSiteSettings.socialLinks, ...saved };
+  if (links.twitter.url === RETIRED_X_URL) {
+    links.twitter = { ...links.twitter, url: defaultSiteSettings.socialLinks.twitter.url };
+  }
+  return links;
+}
 
 /** Saved hero text over the defaults, minus the retired bonus message. */
 export function currentHeroContent(saved?: Partial<SiteSettings['heroContent']>): SiteSettings['heroContent'] {

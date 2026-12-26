@@ -60,7 +60,7 @@ export default function RootLayout({
     "@type": "Organization",
     name: "RainbetVIP",
     url: "https://www.rainbetvip.com",
-    sameAs: ["https://x.com/witsgg"],
+    sameAs: ["https://x.com/rainbetvip"],
   };
 
   const websiteJsonLd = {

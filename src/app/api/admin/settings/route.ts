@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { getAdminDb } from '@/lib/firebase-admin';
 import { withAdminAuth, AuthenticatedUser } from "@/lib/auth";
 import { validateAndSanitize, sanitizeError, SiteSettingsSchema } from "@/lib/validation";
-import { currentFloatingBoxes, currentHeroContent, defaultSiteSettings } from '@/lib/defaultSettings';
+import { currentFloatingBoxes, currentHeroContent, currentSocialLinks, defaultSiteSettings } from '@/lib/defaultSettings';
 
 export const GET = withAdminAuth(async (_req: NextRequest, _user: AuthenticatedUser) => {
   void _req;
@@ -23,10 +23,7 @@ export const GET = withAdminAuth(async (_req: NextRequest, _user: AuthenticatedU
       ...defaultSiteSettings,
       ...data,
       heroContent: currentHeroContent(data.heroContent),
-      socialLinks: {
-        ...defaultSiteSettings.socialLinks,
-        ...data.socialLinks,
-      },
+      socialLinks: currentSocialLinks(data.socialLinks),
       trackingPixel: {
         ...defaultSiteSettings.trackingPixel,
         ...data.trackingPixel,
