@@ -1,6 +1,6 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { getDbInstance } from '@/lib/firebase';
-import { defaultSiteSettings } from '@/lib/defaultSettings';
+import { currentFloatingBoxes, defaultSiteSettings } from '@/lib/defaultSettings';
 
 export const GET = async () => {
   try {
@@ -26,7 +26,7 @@ export const GET = async () => {
         ...defaultSiteSettings.trackingPixel,
         ...data.trackingPixel,
       },
-      floatingBoxes: data.floatingBoxes || defaultSiteSettings.floatingBoxes,
+      floatingBoxes: currentFloatingBoxes(data.floatingBoxes),
     };
 
     return Response.json({ success: true, data: mergedData });

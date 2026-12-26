@@ -48,20 +48,21 @@ export const defaultSiteSettings: SiteSettings = {
   },
   floatingBoxes: [
     {
-      id: 'bonus-100',
-      title: '100% Bonus',
-      description: 'Perfect for new VIP members',
-      badge: 'STARTER',
+      id: 'rakeback-boost',
+      title: '20% Rakeback Boost',
+      description: 'Lasts 72 hours. Check Rainbet for the current terms.',
+      badge: 'CURRENT OFFER',
       color: 'from-cyan-400 to-blue-500',
-      visible: true
-    },
-    {
-      id: 'bonus-250',
-      title: '250% Bonus + 60 Free Spins',
-      description: 'Exclusive high-roller special',
-      badge: 'HIGH-ROLLER',
-      color: 'from-purple-400 to-pink-500',
       visible: true
     }
   ],
 };
+
+// Deposit bonuses that are no longer offered. Saved settings may still list them.
+const RETIRED_BOX_IDS = ['bonus-100', 'bonus-250'];
+
+/** Saved boxes without the retired offers, or the default offer if none are left. */
+export function currentFloatingBoxes(saved?: FloatingBox[]): FloatingBox[] {
+  const boxes = (saved ?? []).filter((box) => !RETIRED_BOX_IDS.includes(box.id));
+  return boxes.length > 0 ? boxes : defaultSiteSettings.floatingBoxes ?? [];
+}
