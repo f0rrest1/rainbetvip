@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { NavigationClient } from "./NavigationClient";
 import { DynamicSocialLinks } from "@/components/DynamicSocialLinks";
+import { HideOnLogin } from "@/components/HideOnLogin";
 import { TrackingPixel } from "@/components/TrackingPixel";
 
 const geistSans = Geist({
@@ -94,23 +95,25 @@ export default function RootLayout({
           </p>
 
           {/* Enhanced navigation header */}
-          <header className="sticky top-0 z-50 backdrop-blur-xl bg-[color-mix(in_oklab,var(--color-background)_90%,transparent)] border-b border-[color-mix(in_oklab,var(--color-primary)_15%,transparent)] shadow-lg">
-            <div className="mx-auto w-full max-w-6xl px-6 h-16 flex items-center justify-between">
-              {/* Logo */}
-              <Link href="/" className="group">
-                <Image
-                  src="/rainbetPictureNoBackground.png"
-                  alt="RainbetVIP Logo"
-                  width={800}
-                  height={200}
-                  className="h-20 w-auto group-hover:scale-105 transition-transform"
-                  priority
-                />
-              </Link>
+          <HideOnLogin>
+            <header className="sticky top-0 z-50 backdrop-blur-xl bg-[color-mix(in_oklab,var(--color-background)_90%,transparent)] border-b border-[color-mix(in_oklab,var(--color-primary)_15%,transparent)] shadow-lg">
+              <div className="mx-auto w-full max-w-6xl px-6 h-16 flex items-center justify-between">
+                {/* Logo */}
+                <Link href="/" className="group">
+                  <Image
+                    src="/rainbetPictureNoBackground.png"
+                    alt="RainbetVIP Logo"
+                    width={800}
+                    height={200}
+                    className="h-20 w-auto group-hover:scale-105 transition-transform"
+                    priority
+                  />
+                </Link>
 
-              <NavigationClient />
-            </div>
-          </header>
+                <NavigationClient />
+              </div>
+            </header>
+          </HideOnLogin>
 
           <main className="flex-1">{children}</main>
 
@@ -129,15 +132,17 @@ export default function RootLayout({
               <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
                 {/* Brand section */}
                 <div className="md:col-span-2">
-                  <div className="mb-4">
-                    <Image
-                      src="/rainbetPictureNoBackground.png"
-                      alt="RainbetVIP Logo"
-                      width={800}
-                      height={200}
-                      className="h-20 w-auto"
-                    />
-                  </div>
+                  <HideOnLogin>
+                    <div className="mb-4">
+                      <Image
+                        src="/rainbetPictureNoBackground.png"
+                        alt="RainbetVIP Logo"
+                        width={800}
+                        height={200}
+                        className="h-20 w-auto"
+                      />
+                    </div>
+                  </HideOnLogin>
                   <p className="text-white/70 max-w-md mb-6">
                     Do your own research as to the conditions of the offers prior to using them. Rainbet VIP is not liable for any misunderstood promotions.
                   </p>
