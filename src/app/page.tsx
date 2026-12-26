@@ -1,5 +1,4 @@
 import Hero from "@/components/Hero";
-import BonusCodeDrops from "@/components/BonusCodeDrops";
 import NewsPreview from "@/components/NewsPreview";
 import { getOwnArticles } from "@/lib/ownArticles";
 
@@ -15,9 +14,7 @@ export default async function Home() {
 
       <div className="relative z-10">
         <Hero />
-        <section className="mx-auto w-full max-w-6xl px-6 py-16">
-          <BonusCodeDrops />
-        </section>
+        {/* Bonus codes are hidden for now: add <BonusCodeDrops /> here to bring them back */}
         <section className="mx-auto w-full max-w-6xl px-6 py-16">
           <NewsPreview initialArticles={articles} />
         </section>

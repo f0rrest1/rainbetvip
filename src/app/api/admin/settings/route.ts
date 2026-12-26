@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { getAdminDb } from '@/lib/firebase-admin';
 import { withAdminAuth, AuthenticatedUser } from "@/lib/auth";
 import { validateAndSanitize, sanitizeError, SiteSettingsSchema } from "@/lib/validation";
-import { currentFloatingBoxes, defaultSiteSettings } from '@/lib/defaultSettings';
+import { currentFloatingBoxes, currentHeroContent, defaultSiteSettings } from '@/lib/defaultSettings';
 
 export const GET = withAdminAuth(async (_req: NextRequest, _user: AuthenticatedUser) => {
   void _req;
@@ -22,10 +22,7 @@ export const GET = withAdminAuth(async (_req: NextRequest, _user: AuthenticatedU
     const mergedData = {
       ...defaultSiteSettings,
       ...data,
-      heroContent: {
-        ...defaultSiteSettings.heroContent,
-        ...data.heroContent,
-      },
+      heroContent: currentHeroContent(data.heroContent),
       socialLinks: {
         ...defaultSiteSettings.socialLinks,
         ...data.socialLinks,

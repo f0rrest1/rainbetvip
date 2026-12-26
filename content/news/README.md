@@ -1,6 +1,7 @@
 # News articles
 
 Each article is one file, `content/news/<slug>.md`. Merging it to `main` publishes it.
+If `date` is in the future, the article stays hidden until then and appears within about 30 minutes of it.
 The file name becomes the address: `/news/<slug>`. Use lowercase letters, numbers and hyphens.
 
 ```

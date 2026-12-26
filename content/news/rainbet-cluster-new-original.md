@@ -1,6 +1,6 @@
 ---
 title: "Rainbet Adds Cluster, a Tile-Matching Original"
-date: 2026-12-26T12:00:00Z
+date: 2026-12-29T17:40:00Z
 excerpt: "Cluster is the newest game in Rainbet's in-house Originals line-up. You grow a group of matching tiles to raise the multiplier, and decide when to cash out."
 featured: true
 ---

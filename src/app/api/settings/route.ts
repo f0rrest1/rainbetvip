@@ -1,6 +1,6 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { getDbInstance } from '@/lib/firebase';
-import { currentFloatingBoxes, defaultSiteSettings } from '@/lib/defaultSettings';
+import { currentFloatingBoxes, currentHeroContent, defaultSiteSettings } from '@/lib/defaultSettings';
 
 export const GET = async () => {
   try {
@@ -14,10 +14,7 @@ export const GET = async () => {
     const mergedData = {
       ...defaultSiteSettings,
       ...data,
-      heroContent: {
-        ...defaultSiteSettings.heroContent,
-        ...data.heroContent,
-      },
+      heroContent: currentHeroContent(data.heroContent),
       socialLinks: {
         ...defaultSiteSettings.socialLinks,
         ...data.socialLinks,

@@ -44,7 +44,7 @@ export const defaultSiteSettings: SiteSettings = {
     subHeading: 'with VIP Bonuses',
     statusBadge: 'VIP Exclusive Offers Available Now',
     description: 'Join thousands of VIP players and unlock premium rewards, exclusive bonuses, and personalized gaming experiences.',
-    bonusMessage: 'Exclusive bonus codes available below - Limited time offers!'
+    bonusMessage: '20% rakeback boost for 72 hours'
   },
   floatingBoxes: [
     {
@@ -60,6 +60,18 @@ export const defaultSiteSettings: SiteSettings = {
 
 // Deposit bonuses that are no longer offered. Saved settings may still list them.
 const RETIRED_BOX_IDS = ['bonus-100', 'bonus-250'];
+
+// Points at the bonus codes section, which is hidden for now.
+const RETIRED_BONUS_MESSAGE = 'Exclusive bonus codes available below - Limited time offers!';
+
+/** Saved hero text over the defaults, minus the retired bonus message. */
+export function currentHeroContent(saved?: Partial<SiteSettings['heroContent']>): SiteSettings['heroContent'] {
+  const hero = { ...defaultSiteSettings.heroContent, ...saved };
+  if (hero.bonusMessage === RETIRED_BONUS_MESSAGE) {
+    hero.bonusMessage = defaultSiteSettings.heroContent.bonusMessage;
+  }
+  return hero;
+}
 
 /** Saved boxes without the retired offers, or the default offer if none are left. */
 export function currentFloatingBoxes(saved?: FloatingBox[]): FloatingBox[] {

@@ -1,7 +1,7 @@
 import { doc, getDoc } from 'firebase/firestore';
 import { getDbInstance } from '@/lib/firebase';
 import { isFirebaseConfigured } from './firebase-config';
-import { currentFloatingBoxes, defaultSiteSettings, SiteSettings } from './defaultSettings';
+import { currentFloatingBoxes, currentHeroContent, defaultSiteSettings, SiteSettings } from './defaultSettings';
 
 export async function getSiteSettings(): Promise<SiteSettings> {
   try {
@@ -21,10 +21,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
       return {
         ...defaultSiteSettings,
         ...data,
-        heroContent: {
-          ...defaultSiteSettings.heroContent,
-          ...data.heroContent,
-        },
+        heroContent: currentHeroContent(data.heroContent),
         socialLinks: {
           ...defaultSiteSettings.socialLinks,
           ...data.socialLinks,

@@ -62,5 +62,7 @@ export async function getFileArticles(): Promise<FileArticle[]> {
       })
   );
 
-  return articles.filter((a): a is FileArticle => a !== null);
+  // An article with a future date stays hidden until then
+  const now = Date.now();
+  return articles.filter((a): a is FileArticle => a !== null && a.publishedAt.getTime() <= now);
 }

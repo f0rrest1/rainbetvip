@@ -301,7 +301,7 @@ export function Settings() {
                 value={settings.heroContent.bonusMessage}
                 onChange={(e) => updateHeroContent('bonusMessage', e.target.value)}
                 className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
-                placeholder="Exclusive bonus codes available below - Limited time offers!"
+                placeholder="20% rakeback boost for 72 hours"
               />
               <p className="text-white/60 text-sm mt-2">
                 This message appears prominently in the hero section to direct users to bonus codes.

@@ -22,13 +22,7 @@ interface FloatingBonusBox {
 }
 
 export default function Hero() {
-  const [heroContent, setHeroContent] = useState<HeroContent>({
-    mainHeading: 'Elevate Your Play',
-    subHeading: 'with VIP Bonuses',
-    statusBadge: 'VIP Exclusive Offers Available Now',
-    description: 'Join thousands of VIP players and unlock premium rewards, exclusive bonuses, and personalized gaming experiences.',
-    bonusMessage: 'Exclusive bonus codes available below - Limited time offers!'
-  });
+  const [heroContent, setHeroContent] = useState<HeroContent>(defaultSiteSettings.heroContent);
 
   const [floatingBoxes, setFloatingBoxes] = useState<FloatingBonusBox[]>(
     defaultSiteSettings.floatingBoxes ?? []
