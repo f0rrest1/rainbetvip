@@ -1,8 +1,13 @@
 import Hero from "@/components/Hero";
 import BonusCodeDrops from "@/components/BonusCodeDrops";
 import NewsPreview from "@/components/NewsPreview";
+import { getOwnArticles } from "@/lib/ownArticles";
 
-export default function Home() {
+export const revalidate = 1800;
+
+export default async function Home() {
+  const articles = await getOwnArticles(3);
+
   return (
     <div className="font-sans relative">
       {/* Continuous background gradient overlay */}
@@ -14,7 +19,7 @@ export default function Home() {
           <BonusCodeDrops />
         </section>
         <section className="mx-auto w-full max-w-6xl px-6 py-16">
-          <NewsPreview />
+          <NewsPreview initialArticles={articles} />
         </section>
       </div>
     </div>

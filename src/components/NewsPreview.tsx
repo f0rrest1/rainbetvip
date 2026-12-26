@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { memo } from "react";
-import { useNews } from "@/hooks/useNews";
+import { useNews, type NewsArticle } from "@/hooks/useNews";
 
 function ArticleContent({ article }: { article: PreviewArticle }) {
   return (
@@ -35,7 +35,8 @@ function ArticleContent({ article }: { article: PreviewArticle }) {
             {new Date(article.publishedAt).toLocaleDateString('en-US', {
               month: 'short',
               day: 'numeric',
-              year: 'numeric'
+              year: 'numeric',
+              timeZone: 'UTC'
             })}
           </span>
         </div>
@@ -59,10 +60,11 @@ type PreviewArticle = {
   slug?: string;
 };
 
-const NewsPreview = memo(function NewsPreview() {
+const NewsPreview = memo(function NewsPreview({ initialArticles }: { initialArticles?: NewsArticle[] }) {
   const { articles, loading: isLoading, error } = useNews({ 
     limit: 3, 
-    cacheKey: 'news-preview' 
+    cacheKey: 'news-preview',
+    initialArticles,
   });
 
   return (

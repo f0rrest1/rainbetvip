@@ -1,10 +1,17 @@
-"use client";
+import type { Metadata } from "next";
+import NewsList from "@/components/news/NewsList";
+import { getOwnArticles } from "@/lib/ownArticles";
 
-import dynamic from "next/dynamic";
+export const revalidate = 1800;
 
-const NewsList = dynamic(() => import("@/components/news/NewsList"), { ssr: false });
+export const metadata: Metadata = {
+  title: "Rainbet and Gambling Industry News",
+  description: "New Rainbet Originals, exclusive slots and feature updates, plus gambling industry news.",
+};
 
-export default function NewsPage() {
+export default async function NewsPage() {
+  const articles = await getOwnArticles(12);
+
   return (
     <div className="mx-auto w-full max-w-7xl px-4 py-8">
       <div className="text-center mb-12">
@@ -13,10 +20,7 @@ export default function NewsPage() {
           Stay up to date with the latest gambling industry news, including updates from Rainbet and other industry leaders.
         </p>
       </div>
-      <NewsList />
+      <NewsList initialArticles={articles} />
     </div>
   );
 }
-
-
-

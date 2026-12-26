@@ -26,6 +26,8 @@ export const metadata: Metadata = {
   },
   description:
     "Modern VIP casino bonuses, real-time bonus code drops, and aggregated gambling industry news.",
+  // Resolved against each page's own path
+  alternates: { canonical: "./" },
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",
@@ -75,7 +77,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <link rel="canonical" href="https://www.rainbetvip.com" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}

@@ -1,6 +1,7 @@
 import { collection, getDocs } from 'firebase/firestore';
 import { getDbInstance } from '@/lib/firebase';
 import { aggregateNews, AggregatedArticle } from '@/lib/newsAggregator';
+import { getFileArticles } from '@/lib/fileNews';
 import { NewsItem } from '@/types/news';
 
 export interface UnifiedNewsItem {
@@ -55,6 +56,23 @@ async function getFirestoreNews(): Promise<UnifiedNewsItem[]> {
 }
 
 /**
+ * RainbetVIP's own articles: files in content/news plus the admin panel's.
+ * A file wins if both use the same slug.
+ */
+export async function getOwnNews(): Promise<UnifiedNewsItem[]> {
+  const [files, firestoreNews] = await Promise.all([getFileArticles(), getFirestoreNews()]);
+  const fileSlugs = new Set(files.map((a) => a.slug));
+
+  return [
+    ...files.map((a): UnifiedNewsItem => ({ ...a, id: a.slug, source: 'firestore' })),
+    ...firestoreNews.filter((a) => !a.slug || !fileSlugs.has(a.slug)),
+  ].sort((a, b) =>
+    Number(b.isPriority ?? false) - Number(a.isPriority ?? false) ||
+    b.publishedAt.getTime() - a.publishedAt.getTime()
+  );
+}
+
+/**
  * Fetches news from external APIs
  */
 async function getApiNews(days: number = 7): Promise<UnifiedNewsItem[]> {
@@ -88,7 +106,7 @@ export async function getUnifiedNews(days: number = 7): Promise<UnifiedNewsItem[
 
     // Fetch news from both sources in parallel, but don't fail if one fails
     const [firestoreNews, apiNews] = await Promise.allSettled([
-      getFirestoreNews(),
+      getOwnNews(),
       getApiNews(days)
     ]);
 

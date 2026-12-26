@@ -4,14 +4,15 @@ import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { memo } from 'react';
-import { useNews } from "@/hooks/useNews";
+import { useNews, type NewsArticle } from "@/hooks/useNews";
 
 // Removed unused interface
 
-const NewsList = memo(function NewsList() {
+const NewsList = memo(function NewsList({ initialArticles }: { initialArticles?: NewsArticle[] }) {
   const { articles, loading, error } = useNews({ 
     limit: 12, 
-    cacheKey: 'news-list' 
+    cacheKey: 'news-list',
+    initialArticles,
   });
 
   if (loading) {
@@ -112,7 +113,7 @@ const NewsList = memo(function NewsList() {
                     )}
                   </div>
                   <time dateTime={article.publishedAt}>
-                    {new Date(article.publishedAt).toLocaleDateString()}
+                    {new Date(article.publishedAt).toLocaleDateString('en-US', { timeZone: 'UTC' })}
                   </time>
                 </div>
                 

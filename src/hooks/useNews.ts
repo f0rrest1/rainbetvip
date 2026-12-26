@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getClientCachedNews, setClientCachedNews, cleanupClientCache } from '@/lib/newsCacheSimple';
 
-interface NewsArticle {
+export interface NewsArticle {
   id: string;
   title: string;
   publishedAt: string;
@@ -22,6 +22,7 @@ interface UseNewsOptions {
   days?: number;
   category?: string;
   cacheKey?: string;
+  initialArticles?: NewsArticle[];
 }
 
 interface UseNewsReturn {
@@ -32,18 +33,17 @@ interface UseNewsReturn {
 }
 
 export function useNews(options: UseNewsOptions = {}): UseNewsReturn {
-  const { limit = 12, days = 7, category, cacheKey } = options;
+  const { limit = 12, days = 7, category, cacheKey, initialArticles = [] } = options;
   
   // Generate cache key based on options
   const finalCacheKey = cacheKey || `news-${limit}-${days}-${category || 'all'}`;
   
-  const [articles, setArticles] = useState<NewsArticle[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [articles, setArticles] = useState<NewsArticle[]>(initialArticles);
+  const [loading, setLoading] = useState(initialArticles.length === 0);
   const [error, setError] = useState<string | null>(null);
 
   const fetchNews = useCallback(async () => {
     try {
-      setLoading(true);
       setError(null);
 
       // Check client-side cache first
@@ -70,8 +70,9 @@ export function useNews(options: UseNewsOptions = {}): UseNewsReturn {
       const fetchedArticles = data.articles || [];
 
       // Cache the result
-      setClientCachedNews(finalCacheKey, { articles: fetchedArticles });
-      setArticles(fetchedArticles);
+      if (fetchedArticles.length > 0) setClientCachedNews(finalCacheKey, { articles: fetchedArticles });
+      // Keep the server-rendered articles if the request came back empty
+      if (fetchedArticles.length > 0) setArticles(fetchedArticles);
 
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'An error occurred';
