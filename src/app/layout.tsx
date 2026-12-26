@@ -22,11 +22,11 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.rainbetvip.com"),
   title: {
-    default: "RainbetVIP — VIP Casino Bonuses, Codes, and News",
+    default: "RainbetVIP — Rainbet Offers and News",
     template: "%s • RainbetVIP",
   },
   description:
-    "Modern VIP casino bonuses, real-time bonus code drops, and aggregated gambling industry news.",
+    "Independent Rainbet affiliate site with the current VIP offer, Rainbet news and gambling industry headlines.",
   // Resolved against each page's own path
   alternates: { canonical: "./" },
   icons: {
@@ -35,9 +35,9 @@ export const metadata: Metadata = {
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "RainbetVIP — VIP Casino Bonuses, Codes, and News",
+    title: "RainbetVIP — Rainbet Offers and News",
     description:
-      "Modern VIP casino bonuses, real-time bonus code drops, and aggregated gambling industry news.",
+      "Independent Rainbet affiliate site with the current VIP offer, Rainbet news and gambling industry headlines.",
     url: "https://www.rainbetvip.com",
     siteName: "RainbetVIP",
     type: "website",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "RainbetVIP",
     description:
-      "Modern VIP casino bonuses, real-time bonus code drops, and aggregated gambling industry news.",
+      "Independent Rainbet affiliate site with the current VIP offer, Rainbet news and gambling industry headlines.",
   },
 };
 
