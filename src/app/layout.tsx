@@ -68,11 +68,6 @@ export default function RootLayout({
     "@type": "WebSite",
     name: "RainbetVIP",
     url: "https://www.rainbetvip.com",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.rainbetvip.com/news?q={search_term_string}",
-      "query-input": "required name=search_term_string",
-    },
   };
 
   return (
