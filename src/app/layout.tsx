@@ -87,7 +87,7 @@ export default function RootLayout({
       <head>
         <JsonLd data={siteJsonLd} />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[--background] text-[--foreground]`}>
+      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-[--background] text-[--foreground]`}>
         <div className="min-h-dvh flex flex-col">
           {/* Affiliate disclosure */}
           <p className="bg-black/40 px-6 py-2 text-center text-xs text-white/80">
@@ -96,7 +96,7 @@ export default function RootLayout({
 
           {/* Enhanced navigation header */}
           <HideOnLogin>
-            <header className="sticky top-0 z-50 backdrop-blur-xl bg-[color-mix(in_oklab,var(--color-background)_90%,transparent)] border-b border-[color-mix(in_oklab,var(--color-primary)_15%,transparent)] shadow-lg">
+            <header className="sticky top-0 z-50 backdrop-blur-xl bg-[color-mix(in_oklab,var(--color-background)_90%,transparent)] border-b border-white/10">
               <div className="mx-auto w-full max-w-6xl px-6 h-16 flex items-center justify-between">
                 {/* Logo */}
                 <Link href="/" className="group">
@@ -156,8 +156,8 @@ export default function RootLayout({
                 <div>
                   <h4 className="font-bold text-white mb-4">Quick Links</h4>
                   <div className="space-y-2">
-                    <Link href="/news" className="block text-white/70 hover:text-white transition-colors">Latest News</Link>
-                    <Link href="/faq" className="block text-white/70 hover:text-white transition-colors">FAQ</Link>
+                    <Link href="/news" className="block py-2 text-white/70 hover:text-white transition-colors md:py-0">Latest News</Link>
+                    <Link href="/faq" className="block py-2 text-white/70 hover:text-white transition-colors md:py-0">FAQ</Link>
                   </div>
                 </div>
 
@@ -165,9 +165,9 @@ export default function RootLayout({
                 <div>
                   <h4 className="font-bold text-white mb-4">Gaming</h4>
                   <div className="space-y-2">
-                    <a href="https://rainbet.com/?r=frost" target="_blank" rel="sponsored nofollow noreferrer" className="block text-white/70 hover:text-white transition-colors">Rainbet Casino</a>
-                    <a href="https://rewardz.gg" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Rewardz</a>
-                    <a href="https://wits.gg" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Wits</a>
+                    <a href="https://rainbet.com/?r=frost" target="_blank" rel="sponsored nofollow noreferrer" className="block py-2 text-white/70 hover:text-white transition-colors md:py-0">Rainbet Casino</a>
+                    <a href="https://rewardz.gg" target="_blank" rel="noreferrer" className="block py-2 text-white/70 hover:text-white transition-colors md:py-0">Rewardz</a>
+                    <a href="https://wits.gg" target="_blank" rel="noreferrer" className="block py-2 text-white/70 hover:text-white transition-colors md:py-0">Wits</a>
                   </div>
                 </div>
               </div>
@@ -177,7 +177,7 @@ export default function RootLayout({
                 <div className="flex flex-col md:flex-row gap-4 text-sm text-white/60">
                   <p>BeGambleAware.org • 18+ only. Play responsibly. Gambling can be addictive.</p>
                 </div>
-                <p className="text-sm text-white/40">© {new Date().getFullYear()} RainbetVIP. All rights reserved.</p>
+                <p className="text-sm text-white/60">© {new Date().getFullYear()} RainbetVIP. All rights reserved.</p>
               </div>
             </div>
           </footer>

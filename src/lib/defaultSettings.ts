@@ -40,10 +40,10 @@ export const defaultSiteSettings: SiteSettings = {
     enabled: false,
   },
   heroContent: {
-    mainHeading: 'Elevate Your Play',
-    subHeading: 'with VIP Bonuses',
-    statusBadge: 'VIP Exclusive Offers Available Now',
-    description: 'Join thousands of VIP players and unlock premium rewards, exclusive bonuses, and personalized gaming experiences.',
+    mainHeading: '20% rakeback boost',
+    subHeading: 'for 72 hours',
+    statusBadge: 'Current Rainbet offer',
+    description: "Rainbet's boost for redeeming an affiliate code. Check the current terms at Rainbet before you sign up.",
     bonusMessage: '20% rakeback boost for 72 hours'
   },
   floatingBoxes: [
@@ -64,6 +64,15 @@ const RETIRED_BOX_IDS = ['bonus-100', 'bonus-250'];
 // Points at the bonus codes section, which is hidden for now.
 const RETIRED_BONUS_MESSAGE = 'Exclusive bonus codes available below - Limited time offers!';
 
+// Hero text from before the December 2026 redesign. Saved settings may still hold it.
+const RETIRED_HERO_TEXT: Partial<SiteSettings['heroContent']> = {
+  mainHeading: 'Elevate Your Play',
+  subHeading: 'with VIP Bonuses',
+  statusBadge: 'VIP Exclusive Offers Available Now',
+  description: 'Join thousands of VIP players and unlock premium rewards, exclusive bonuses, and personalized gaming experiences.',
+  bonusMessage: RETIRED_BONUS_MESSAGE,
+};
+
 // The old X account. Saved settings may still link to it.
 const RETIRED_X_URL = 'https://x.com/witsgg';
 
@@ -76,11 +85,11 @@ export function currentSocialLinks(saved?: Partial<SiteSettings['socialLinks']>)
   return links;
 }
 
-/** Saved hero text over the defaults, minus the retired bonus message. */
+/** Saved hero text over the defaults, with any retired text replaced by the current default. */
 export function currentHeroContent(saved?: Partial<SiteSettings['heroContent']>): SiteSettings['heroContent'] {
   const hero = { ...defaultSiteSettings.heroContent, ...saved };
-  if (hero.bonusMessage === RETIRED_BONUS_MESSAGE) {
-    hero.bonusMessage = defaultSiteSettings.heroContent.bonusMessage;
+  for (const key of Object.keys(RETIRED_HERO_TEXT) as (keyof SiteSettings['heroContent'])[]) {
+    if (hero[key] === RETIRED_HERO_TEXT[key]) hero[key] = defaultSiteSettings.heroContent[key];
   }
   return hero;
 }

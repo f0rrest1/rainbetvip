@@ -68,6 +68,7 @@ body {
     radial-gradient(ellipse 800px 400px at 80% 70%, rgba(124, 58, 237, 0.04) 0%, transparent 50%),
     radial-gradient(ellipse 600px 300px at 50% 90%, rgba(255, 107, 53, 0.03) 0%, transparent 50%);
   background-attachment: fixed;
+  background-color: var(--color-background);
   color: var(--color-text);
   font-feature-settings: 'rlig' 1, 'calt' 1, 'kern' 1;
   scroll-behavior: smooth;

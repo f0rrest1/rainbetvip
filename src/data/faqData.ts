@@ -7,7 +7,7 @@ export type FAQItem = {
   source?: { label: string; url: string };
 };
 
-// Also used for the FAQ structured data and /llms.txt.
+// Also used for the FAQ structured data and /llms.txt. The homepage (src/app/page.tsx) repeats some answers in short form.
 // Update this date (shown on the page and in the sitemap) whenever an answer changes.
 export const faqUpdated = "2026-12-30";
 

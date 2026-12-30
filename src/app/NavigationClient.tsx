@@ -1,23 +1,30 @@
 "use client";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useConfirmDialog } from "@/components/ConfirmDialog";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export function NavigationClient() {
-  const { showDialog, ConfirmDialog: Dialog } = useConfirmDialog();
+  const pathname = usePathname();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const { showDialog, hideDialog, ConfirmDialog: Dialog } = useConfirmDialog();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const openRewardz = useCallback(() => {
     window.open("https://rewardz.gg", "_blank", "noopener,noreferrer");
-  }, []);
+    hideDialog();
+  }, [hideDialog]);
 
   const openWits = useCallback(() => {
     window.open("https://wits.gg", "_blank", "noopener,noreferrer");
-  }, []);
+    hideDialog();
+  }, [hideDialog]);
 
   const openRainbet = useCallback(() => {
     window.open("https://rainbet.com/?r=frost", "_blank", "noopener,noreferrer");
-  }, []);
+    hideDialog();
+  }, [hideDialog]);
 
   const handleRewardz = useCallback(() => {
     showDialog({
@@ -60,23 +67,48 @@ export function NavigationClient() {
     setIsMobileMenuOpen(false);
   }, []);
 
+  // Escape or a click elsewhere closes the phone menu
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setIsMobileMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      if (menuRef.current?.contains(target) || menuButtonRef.current?.contains(target)) return;
+      setIsMobileMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.removeEventListener("pointerdown", onPointerDown);
+    };
+  }, [isMobileMenuOpen]);
+
+  const isCurrent = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
+
   return (
     <>
       {/* Enhanced navigation */}
       <nav className="hidden md:flex items-center gap-8">
         <Link
           href="/"
+          aria-current={isCurrent("/") ? "page" : undefined}
           className="relative px-3 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors group"
         >
           Home
-          <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-cyan-400 to-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#ffc145] scale-x-0 group-aria-[current=page]:scale-x-100 group-hover:scale-x-100 transition-transform origin-left"></span>
         </Link>
         <Link
           href="/news"
+          aria-current={isCurrent("/news") ? "page" : undefined}
           className="relative px-3 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors group"
         >
           News
-          <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-cyan-400 to-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#ffc145] scale-x-0 group-aria-[current=page]:scale-x-100 group-hover:scale-x-100 transition-transform origin-left"></span>
         </Link>
         <button
           onClick={handleRewardz}
@@ -88,7 +120,7 @@ export function NavigationClient() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </span>
-          <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-cyan-400 to-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#ffc145] scale-x-0 group-aria-[current=page]:scale-x-100 group-hover:scale-x-100 transition-transform origin-left"></span>
         </button>
         <button
           onClick={handleWits}
@@ -100,11 +132,11 @@ export function NavigationClient() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
             </svg>
           </span>
-          <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-cyan-400 to-blue-600 scale-x-0 group-hover:scale-x-100 transition-transform origin-left"></span>
+          <span className="absolute bottom-0 left-0 w-full h-0.5 bg-[#ffc145] scale-x-0 group-aria-[current=page]:scale-x-100 group-hover:scale-x-100 transition-transform origin-left"></span>
         </button>
         <button
           onClick={handlePlayNow}
-          className="rbv-button-primary inline-flex items-center gap-2 text-xs px-4 py-2"
+          className="inline-flex items-center gap-2 rounded-lg bg-[#ffc145] px-5 py-2.5 text-sm font-semibold text-[#0a0f1a] transition-colors hover:bg-[#ffd27a]"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
@@ -115,9 +147,12 @@ export function NavigationClient() {
 
       {/* Mobile menu button */}
       <button
+        ref={menuButtonRef}
         onClick={toggleMobileMenu}
-        className="md:hidden p-2 text-white/90 hover:text-white"
-        aria-label="Toggle menu"
+        aria-expanded={isMobileMenuOpen}
+        aria-controls="mobile-menu"
+        className="md:hidden p-3 -mr-3 text-white/90 hover:text-white"
+        aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
       >
         {isMobileMenuOpen ? (
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -132,19 +167,21 @@ export function NavigationClient() {
 
       {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-16 left-0 right-0 backdrop-blur-xl bg-[color-mix(in_oklab,var(--color-background)_95%,transparent)] border-b border-[color-mix(in_oklab,var(--color-primary)_15%,transparent)] shadow-lg">
+        <div id="mobile-menu" ref={menuRef} className="md:hidden absolute top-16 left-0 right-0 bg-[#0a0f1a] border-b border-white/10 shadow-lg">
           <nav className="px-6 py-4 space-y-3">
             <Link
               href="/"
+              aria-current={isCurrent("/") ? "page" : undefined}
               onClick={closeMobileMenu}
-              className="block px-3 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors hover:bg-white/5 rounded"
+              className="block px-3 py-3 text-base font-medium text-white/90 hover:text-white transition-colors hover:bg-white/5 rounded aria-[current=page]:text-[#ffc145]"
             >
               Home
             </Link>
             <Link
               href="/news"
+              aria-current={isCurrent("/news") ? "page" : undefined}
               onClick={closeMobileMenu}
-              className="block px-3 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors hover:bg-white/5 rounded"
+              className="block px-3 py-3 text-base font-medium text-white/90 hover:text-white transition-colors hover:bg-white/5 rounded aria-[current=page]:text-[#ffc145]"
             >
               News
             </Link>
@@ -153,7 +190,7 @@ export function NavigationClient() {
                 closeMobileMenu();
                 handleRewardz();
               }}
-              className="w-full text-left px-3 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors hover:bg-white/5 rounded"
+              className="w-full text-left px-3 py-3 text-base font-medium text-white/90 hover:text-white transition-colors hover:bg-white/5 rounded aria-[current=page]:text-[#ffc145]"
             >
               <span className="flex items-center gap-1">
                 Rewardz
@@ -167,7 +204,7 @@ export function NavigationClient() {
                 closeMobileMenu();
                 handleWits();
               }}
-              className="w-full text-left px-3 py-2 text-sm font-medium text-white/90 hover:text-white transition-colors hover:bg-white/5 rounded"
+              className="w-full text-left px-3 py-3 text-base font-medium text-white/90 hover:text-white transition-colors hover:bg-white/5 rounded aria-[current=page]:text-[#ffc145]"
             >
               <span className="flex items-center gap-1">
                 Wits
@@ -181,7 +218,7 @@ export function NavigationClient() {
                 closeMobileMenu();
                 handlePlayNow();
               }}
-              className="rbv-button-primary w-full inline-flex items-center justify-center gap-2 text-xs px-4 py-2 mt-2"
+              className="mt-2 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#ffc145] px-4 text-base font-semibold text-[#0a0f1a] transition-colors hover:bg-[#ffd27a]"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />

@@ -51,6 +51,7 @@ export function DynamicSocialLinks() {
           href={url}
           target="_blank"
           rel="noreferrer"
+          aria-label={`RainbetVIP on ${platform === 'twitter' ? 'X' : platform[0].toUpperCase() + platform.slice(1)}`}
           className="w-10 h-10 bg-white/5 hover:bg-white/10 border border-white/10 hover:border-[color-mix(in_oklab,var(--color-primary)_30%,transparent)] rounded-lg flex items-center justify-center text-white/70 hover:text-white transition-all"
         >
           {getIcon(platform)}

@@ -40,6 +40,13 @@ const darkTheme = createTheme({
     },
   },
   components: {
+    MuiButtonBase: {
+      styleOverrides: {
+        root: {
+          '&.Mui-focusVisible': { outline: '2px solid #fff', outlineOffset: '2px' },
+        },
+      },
+    },
     MuiDialog: {
       styleOverrides: {
         paper: {
@@ -145,6 +152,7 @@ export function ConfirmDialog({
           <IconButton
             onClick={handleCancel}
             disabled={loading}
+            aria-label="Close"
             sx={{
               color: 'rgba(255, 255, 255, 0.6)',
               '&:hover': {
