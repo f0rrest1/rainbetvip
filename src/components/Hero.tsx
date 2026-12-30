@@ -118,7 +118,7 @@ export default function Hero() {
           <a
             href="https://rainbet.com/?r=frost"
             target="_blank"
-            rel="noreferrer"
+            rel="sponsored nofollow noreferrer"
             className="rbv-button-secondary inline-flex items-center justify-center gap-2 text-center"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

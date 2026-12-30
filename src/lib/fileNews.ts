@@ -10,6 +10,7 @@ export interface FileArticle {
   excerpt: string;
   author: string;
   publishedAt: Date;
+  updatedAt?: Date;
   isPriority: boolean;
   content: string;
 }
@@ -30,6 +31,7 @@ export function parseArticle(slug: string, raw: string): FileArticle | null {
   }
 
   const publishedAt = new Date(meta.date);
+  const updatedAt = meta.updated ? new Date(meta.updated) : undefined;
   const content = match[2].trim();
   if (!meta.title || !content || Number.isNaN(publishedAt.getTime())) return null;
 
@@ -39,6 +41,7 @@ export function parseArticle(slug: string, raw: string): FileArticle | null {
     excerpt: meta.excerpt || '',
     author: meta.author || 'RainbetVIP',
     publishedAt,
+    updatedAt: updatedAt && !Number.isNaN(updatedAt.getTime()) ? updatedAt : undefined,
     isPriority: meta.featured === 'true',
     content,
   };

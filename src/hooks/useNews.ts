@@ -7,6 +7,7 @@ export interface NewsArticle {
   id: string;
   title: string;
   publishedAt: string;
+  updatedAt?: string;
   source: string;
   url: string;
   category: string;

@@ -10,6 +10,15 @@ function isAffiliateLink(href?: string) {
   return /^https?:\/\/([\w-]+\.)*rainbet\.com([/?#]|$)/i.test(href ?? '');
 }
 
+function formatDate(date: string) {
+  return new Date(date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export default function ArticleView({ article }: { article: NewsArticle }) {
   return (
     <div className="min-h-screen bg-[--background] text-[--foreground]">
@@ -58,14 +67,14 @@ export default function ArticleView({ article }: { article: NewsArticle }) {
               <div className="flex items-center gap-4">
                 <span className="font-medium">By {article.source}</span>
               </div>
-              <time dateTime={article.publishedAt}>
-                {new Date(article.publishedAt).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'long',
-                  day: 'numeric',
-                  timeZone: 'UTC'
-                })}
-              </time>
+              <div className="text-right">
+                <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+                {article.updatedAt && (
+                  <p>
+                    Updated <time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time>
+                  </p>
+                )}
+              </div>
             </div>
           </header>
 

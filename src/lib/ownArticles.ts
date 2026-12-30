@@ -10,6 +10,7 @@ export async function getOwnArticles(limit?: number): Promise<NewsArticle[]> {
     title: a.title,
     slug: a.slug,
     publishedAt: a.publishedAt.toISOString(),
+    updatedAt: a.updatedAt?.toISOString(),
     source: 'RainbetVIP',
     url: '#',
     category: 'Custom',

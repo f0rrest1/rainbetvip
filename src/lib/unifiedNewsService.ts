@@ -12,6 +12,7 @@ export interface UnifiedNewsItem {
   excerpt?: string;
   author: string;
   publishedAt: Date;
+  updatedAt?: Date;
   source: 'firestore' | 'api';
   isPriority?: boolean;
   url?: string;

@@ -15,6 +15,8 @@ featured: true
 Article text in Markdown. Do not repeat the title as a heading.
 ```
 
+If you change the facts in an article later, add `updated: 2027-01-15T12:00:00Z` under `date`. It shows on the page and tells search engines to look again.
+
 Articles written in the admin panel still work and appear in the same list.
 
 ## Rules for every article

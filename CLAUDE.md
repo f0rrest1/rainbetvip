@@ -11,6 +11,7 @@ Independent Rainbet affiliate and news site at https://www.rainbetvip.com. It is
 - Saved Firebase settings override the defaults in `src/lib/defaultSettings.ts`, except for retired offers, which that file filters out.
 - `src/lib/unifiedNewsService.ts` merges the articles in `content/news/`, the Firebase articles and outside news feeds.
 - Each page has its own canonical address. `src/app/sitemap.ts` and `src/app/robots.ts` produce the sitemap and `robots.txt`.
+- `src/data/faqData.ts` feeds the FAQ page, its structured data and `/llms.txt`. Structured data must only say what visitors can see: no hidden text or text written only for bots.
 
 ## Content rules
 

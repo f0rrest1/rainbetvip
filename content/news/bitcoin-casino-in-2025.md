@@ -1,11 +1,10 @@
 ---
 title: "Using Bitcoin at Rainbet: Deposits, Withdrawals and Fees"
 date: 2025-12-01T05:56:58Z
+updated: 2026-12-27T12:00:00Z
 excerpt: "How Bitcoin works at Rainbet: how to deposit, how long withdrawals take, which fees apply, and the 1x wagering rule to know before you send anything."
 featured: true
 ---
-
-*Updated December 27, 2026.*
 
 Rainbet takes Bitcoin for both deposits and withdrawals. This guide covers how each one works, what it costs and what can slow it down. The details come from Rainbet's own help pages, linked throughout, and they can change, so check the cashier before you send anything.
 

@@ -145,6 +145,14 @@ export default function FAQ() {
                   >
                     {item.answer}
                   </Typography>
+                  {item.source && (
+                    <Typography variant="body2" sx={{ mt: 1, color: 'rgba(255, 255, 255, 0.6)' }}>
+                      Source:{' '}
+                      <Link href={item.source.url} target="_blank" rel="noopener noreferrer" sx={{ color: '#00d4ff' }}>
+                        {item.source.label}
+                      </Link>
+                    </Typography>
+                  )}
                 </AccordionDetails>
               </Accordion>
             </Fade>

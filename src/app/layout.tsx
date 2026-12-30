@@ -7,6 +7,8 @@ import "./globals.css";
 import { NavigationClient } from "./NavigationClient";
 import { DynamicSocialLinks } from "@/components/DynamicSocialLinks";
 import { HideOnLogin } from "@/components/HideOnLogin";
+import { JsonLd } from "@/components/JsonLd";
+import { ORGANIZATION_ID, SITE_ABOUT, SITE_NAME, SITE_URL, WEBSITE_ID } from "@/lib/site";
 import { TrackingPixel } from "@/components/TrackingPixel";
 
 const geistSans = Geist({
@@ -55,32 +57,35 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const orgJsonLd = {
+  const siteJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "RainbetVIP",
-    url: "https://www.rainbetvip.com",
-    sameAs: ["https://x.com/rainbetvip"],
-  };
-
-  const websiteJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "RainbetVIP",
-    url: "https://www.rainbetvip.com",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": ORGANIZATION_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_ABOUT,
+        logo: `${SITE_URL}/favicon.png`,
+        email: "support@rainbetvip.com",
+        sameAs: ["https://x.com/rainbetvip"],
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_ABOUT,
+        inLanguage: "en",
+        publisher: { "@id": ORGANIZATION_ID },
+      },
+    ],
   };
 
   return (
     <html lang="en">
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
-        />
+        <JsonLd data={siteJsonLd} />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased bg-[--background] text-[--foreground]`}>
         <div className="min-h-dvh flex flex-col">
@@ -160,7 +165,7 @@ export default function RootLayout({
                 <div>
                   <h4 className="font-bold text-white mb-4">Gaming</h4>
                   <div className="space-y-2">
-                    <a href="https://rainbet.com/?r=frost" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Rainbet Casino</a>
+                    <a href="https://rainbet.com/?r=frost" target="_blank" rel="sponsored nofollow noreferrer" className="block text-white/70 hover:text-white transition-colors">Rainbet Casino</a>
                     <a href="https://rewardz.gg" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Rewardz</a>
                     <a href="https://wits.gg" target="_blank" rel="noreferrer" className="block text-white/70 hover:text-white transition-colors">Wits</a>
                   </div>
