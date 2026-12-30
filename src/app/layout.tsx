@@ -29,8 +29,6 @@ export const metadata: Metadata = {
   },
   description:
     "Independent Rainbet affiliate site with the current VIP offer, Rainbet news and gambling industry headlines.",
-  // Resolved against each page's own path
-  alternates: { canonical: "./" },
   icons: {
     icon: "/favicon.png?v=2",
     shortcut: "/favicon.png?v=2",

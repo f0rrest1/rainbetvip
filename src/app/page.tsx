@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import Link from "next/link";
 import Hero from "@/components/Hero";
@@ -7,6 +8,11 @@ import { SITE_ABOUT } from "@/lib/site";
 import styles from "./home.module.css";
 
 export const revalidate = 1800;
+
+// Written out on every page: the relative "./" became "/index" here when Vercel rebuilt the page
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const display = Bricolage_Grotesque({
   variable: "--font-display",

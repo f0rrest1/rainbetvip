@@ -7,6 +7,7 @@ export const revalidate = 1800;
 export const metadata: Metadata = {
   title: "Rainbet and Gambling Industry News",
   description: "New Rainbet Originals, exclusive slots and feature updates, plus gambling industry news.",
+  alternates: { canonical: "/news" },
 };
 
 export default async function NewsPage() {

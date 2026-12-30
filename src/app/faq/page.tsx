@@ -7,6 +7,7 @@ export const metadata = {
   title: "Rainbet FAQ: Rakeback, VIP, Wagering and Countries",
   description:
     "Short answers about Rainbet's current offer, rakeback, VIP program, wagering requirement, excluded countries and payments, with links to the sources.",
+  alternates: { canonical: "/faq" },
 };
 
 export default function FAQPage() {
