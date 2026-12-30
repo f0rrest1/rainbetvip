@@ -50,7 +50,7 @@ Rainbet's [KYC page](https://help.rainbet.com/en/articles/15264824-kyc) says cry
 
 ## Bitcoin or another coin?
 
-Rainbet also supports coins including Ethereum, Litecoin, Solana, Tron, Dogecoin, XRP and USDT. Bitcoin is convenient if you already hold it, but its fees and confirmation times rise when the network is busy. Its price also moves, so the value of what you hold can change between depositing and withdrawing. We cover one alternative in our [Solana article](https://www.rainbetvip.com/news/best-solana-casino).
+Rainbet also supports coins including Ethereum, Litecoin, Solana, Tron, Dogecoin, XRP and USDT. Bitcoin is convenient if you already hold it, but its fees and confirmation times rise when the network is busy. Its price also moves, so the value of what you hold can change between depositing and withdrawing. We cover one alternative in our [Solana guide](https://www.rainbetvip.com/news/best-solana-casino).
 
 ## Before you play
 
